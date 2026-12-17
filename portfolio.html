@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111a2e;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #00e5ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00e5ff;
+}
+
+section {
+    padding: 100px 8%;
+    min-height: 80vh;
+}
+
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 100vh;
+}
+
+.home-content h3 {
+    font-size: 25px;
+}
+
+.home-content h1 {
+    font-size: 50px;
+    color: #c753e4;
+    margin: 10px 0;
+}
+
+.home-content p {
+    color: #b9c3d5;
+    max-width: 550px;
+    margin: 15px 0 25px;
+}
+
+.home img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #b3ff00;
+    box-shadow: 0 0 30px #cc00ff66;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #00e5ff;
+    color: #07111f;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px #00e5ff;
+}
+
+.heading {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 40px;
+}
+
+.heading span {
+    color: #00e5ff;
+}
+
+.about {
+    background: #111a2e;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #c2cada;
+}
+
+.skills-container,
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.skill, .project {
+    background: #17243a;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.skill:hover, .project:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px #00e5ff44;
+}
+
+.skill h3, .project h3 {
+    color: #00e5ff;
+    margin-bottom: 12px;
+}
+
+.project p {
+    color: #bdc8d8;
+    margin-bottom: 18px;
+}
+
+.contact {
+    background: #111a2e;
+    text-align: center;
+}
+
+.contact form {
+    max-width: 600px;
+    margin: auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #34445e;
+    outline: none;
+    border-radius: 8px;
+    background: #0b1120;
+    color: white;
+    font-size: 16px;
+}
+
+.contact textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+#formMessage {
+    margin-top: 15px;
+    color: #00e5ff;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #080d18;
+    color: #aab5c7;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: #00e5ff;
+}
+
+@media(max-width: 768px) {
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #111a2e;
+        padding: 20px;
+        flex-direction: column;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        margin: 12px 0;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+        padding-top: 120px;
+    }
+
+    .home-content h1 {
+        font-size: 36px;
+    }
+
+    .home img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .heading {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MyPortfolio.</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="home" id="home">
+    <div class="home-content">
+        <h3>Welcome, I'm</h3>
+        <h1>Bharath</h1>
+        <h3>I'm a <span id="typing">Web Developer</span></h3>
+
+        <p>
+            Welcome to my personal portfolio! I am passionate
+            about creating beautiful websites and modern
+            web applications using HTML, CSS and JavaScript.
+        </p>
+
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+
+    <img src="./images/animation.jpg"
+         alt="Profile Photo">
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2 class="heading">About <span>Me</span></h2>
+
+    <p>
+        I am a creative and enthusiastic web developer who loves
+        designing attractive and user-friendly websites.
+        My goal is to improve my technical skills and build
+        innovative digital experiences.
+    </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="heading">My <span>Skills</span></h2>
+
+    <div class="skills-container">
+        <div class="skill">
+            <h3>HTML5</h3>
+            <p>Building website structures.</p>
+        </div>
+
+        <div class="skill">
+            <h3>CSS3</h3>
+            <p>Creating beautiful and responsive designs.</p>
+        </div>
+
+        <div class="skill">
+            <h3>JavaScript</h3>
+            <p>Making websites interactive.</p>
+        </div>
+
+        <div class="skill">
+            <h3>Python</h3>
+            <p>Programming and problem solving.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="heading">My <span>Projects</span></h2>
+
+    <div class="projects-container">
+
+        <div class="project">
+            <h3>Portfolio Website</h3>
+            <p>A personal website to showcase my skills and work.</p>
+            <a href="#contact" class="btn">Know More</a>
+        </div>
+
+        <div class="project">
+            <h3>Calculator</h3>
+            <p>A simple calculator built using HTML, CSS and JavaScript.</p>
+            <a href="#contact" class="btn">Know More</a>
+        </div>
+
+        <div class="project">
+            <h3>Landing Page</h3>
+            <p>A modern and responsive landing page design.</p>
+            <a href="#contact" class="btn">Know More</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="heading">Contact <span>Me</span></h2>
+
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+
+        <input type="email" id="email" placeholder="Your Email" required>
+
+        <input type="text" id="password" placeholder="Your password" required>
+
+        <input type="text" id="mobile no" placeholder="Your mobile no" required>
+
+        <textarea id="message" placeholder="Your Message" required></textarea>
+
+        <button type="submit" class="btn">Send Message</button>
+
+        <p id="formMessage"></p>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Your Name | All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// Mobile navigation
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+// Close menu after clicking a link
+document.querySelectorAll("#navbar a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navbar").classList.remove("active");
+    });
+});
+
+// Typing animation
+const words = ["Web Developer", "Designer", "Programmer"];
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const currentWord = words[wordIndex];
+    const typing = document.getElementById("typing");
+
+    typing.textContent = currentWord.substring(0, charIndex);
+
+    if (!deleting && charIndex < currentWord.length) {
+        charIndex++;
+        setTimeout(typeEffect, 120);
+    } else if (deleting && charIndex > 0) {
+        charIndex--;
+        setTimeout(typeEffect, 60);
+    } else {
+        deleting = !deleting;
+
+        if (!deleting) {
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+
+        setTimeout(typeEffect, 700);
+    }
+}
+
+typeEffect();
+
+// Contact form demo
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+
+    document.getElementById("formMessage").textContent =
+        "Thank you, " + name + "! Your message is ready.";
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
